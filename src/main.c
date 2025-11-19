@@ -15,6 +15,7 @@
  */
 
 #include "cashx.h"
+#include <stdarg.h>
 
 /* Global shell context */
 ShellContext g_shell;
