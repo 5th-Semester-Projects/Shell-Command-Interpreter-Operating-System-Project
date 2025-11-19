@@ -41,6 +41,7 @@
 #include <pwd.h>
 #include <time.h>
 #include <ctype.h>
+#include <stdarg.h>
 
 /* ============================= CONSTANTS ================================= */
 #define CASHX_VERSION "1.0.0"
