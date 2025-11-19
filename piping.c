@@ -5,16 +5,29 @@ void processPipe(char* input)
     // Basic Idea
     // Create an array of pipes
     // n processes => n pipes (n-1 used)
-    // Pipe input of one to ouput of the other
+    // Pipe input of one to output of the other
     // Output of last is piped to cout
-    // Important => Pipe wont read until all write ends are closed
-    // Didnt create child process (Can create, no difference, MUST CLOSE IN BOTH PROCESSES)
-    char** instructions = malloc(1000*sizeof(char));
+    // Important => Pipe won't read until all write ends are closed
+    // Didn't create child process (Can create, no difference, MUST CLOSE IN BOTH PROCESSES)
+    char** instructions = malloc(1000*sizeof(char*));
+    if (instructions == NULL) {
+        perror("Memory allocation failed");
+        return;
+    }
     int i=0;
     char* tok = strtok(input,"|");
     while(tok!=NULL)
     {
         instructions[i] = malloc(100000*sizeof(char));
+        if (instructions[i] == NULL) {
+            perror("Memory allocation failed");
+            // Free previously allocated memory
+            for(int k=0; k<i; k++) {
+                free(instructions[k]);
+            }
+            free(instructions);
+            return;
+        }
         instructions[i] = tok;
         i++;
         tok = strtok(NULL,"|");

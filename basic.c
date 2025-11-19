@@ -28,6 +28,12 @@ void get_val() // Get values of USER, SYSTEM and Root directory
     PREVDIR = malloc(100005*sizeof(char));
     PRDIR  = malloc(100005*sizeof(char));
     INTDIR = malloc(100005*sizeof(char));
+    
+    if (PREVDIR == NULL || PRDIR == NULL || INTDIR == NULL) {
+        perror("Memory allocation failed");
+        exit(1);
+    }
+    
     strcpy(INTDIR,cwd);
     strcpy(PRDIR,"~");
     OPRDIR = cwd;

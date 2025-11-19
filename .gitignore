@@ -1,1 +1,24 @@
+# History file
 .history.txt
+
+# Build artifacts
+*.o
+*.out
+cashx
+build/
+
+# IDE files
+.vscode/
+.vs/
+*.swp
+*.swo
+*~
+
+# Test files
+test.txt
+demo.txt
+output.txt
+
+# OS files
+.DS_Store
+Thumbs.db
