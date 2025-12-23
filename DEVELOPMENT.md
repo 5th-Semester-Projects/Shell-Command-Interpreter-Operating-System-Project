@@ -11,6 +11,7 @@ This project is designed for **Linux/Unix systems**. When editing on Windows, yo
 ## Building and Running
 
 ### On Linux (Ubuntu/VMware):
+
 ```bash
 make
 ./cashx
@@ -19,6 +20,7 @@ make
 ### Code Quality Warnings
 
 The CppCheck warnings about "unused struct members" are **informational only**. These struct members are used in the modular architecture:
+
 - They provide a complete data structure interface
 - Different modules use different fields
 - This is intentional design for extensibility
